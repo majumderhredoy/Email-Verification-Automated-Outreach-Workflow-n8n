@@ -1,0 +1,271 @@
+{
+  "name": "Transform Your Cold Email",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -440,
+        -60
+      ],
+      "id": "623c6c40-4a04-487f-8445-7dcdfccb6716",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1maFyuRrwKs9aIpnMi3_TzycGvcY5C95fnCXkZhK1ds4",
+          "mode": "list",
+          "cachedResultName": "emails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1maFyuRrwKs9aIpnMi3_TzycGvcY5C95fnCXkZhK1ds4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1maFyuRrwKs9aIpnMi3_TzycGvcY5C95fnCXkZhK1ds4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -220,
+        -60
+      ],
+      "id": "37e0b6eb-10c2-40d4-9a45-5c828cfd88d5",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CHTFWgmnuQbfXGOi",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "52252fc0-7602-460c-b351-6c8cab145710",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -60
+      ],
+      "id": "5f388f83-07be-4d1f-a894-055bf134d704",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -320
+      ],
+      "id": "5229eb38-697c-4e83-bfa5-d7bc6ea288c3",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "operation": "emailVerifier",
+        "email": "={{ $json.email }}"
+      },
+      "type": "n8n-nodes-base.hunter",
+      "typeVersion": 1,
+      "position": [
+        220,
+        40
+      ],
+      "id": "b89edd0d-be8e-4438-81b5-af093436ad6f",
+      "name": "Hunter",
+      "credentials": {
+        "hunterApi": {
+          "id": "YLwaJiSJ1wlJqTq3",
+          "name": "Hunter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b44bb7a-b8ca-44f4-af82-bf5444012ecd",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "deliverable",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        40
+      ],
+      "id": "fc1804f1-be53-494c-b8ef-2ee9bbc57cc8",
+      "name": "If1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        140
+      ],
+      "id": "23c2eaeb-a462-4641-9ef1-ebff3d1ae76f",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Arena Phone BD Ltd.",
+        "message": "Hi, this is Arena Phone BD Ltd. Here is the info. of this company:                  ......................",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        -60
+      ],
+      "id": "6a199e9e-4a4d-4f87-b435-b8f7961c87ca",
+      "name": "Gmail",
+      "webhookId": "fd1a0dd1-0e56-4795-b350-dd26c422ba22",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "AdogEL6GKyQ8CGbj",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hunter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hunter": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "67657e4e-ee4b-44f2-9fd1-7fe5a4f16d4f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "65857299844ea2eab018d7e79674f55eaea5cafaf479986e0de61da2adc46864"
+  },
+  "id": "PWmuPkf5WaZ39GO4",
+  "tags": [
+    {
+      "createdAt": "2026-03-01T11:50:04.570Z",
+      "updatedAt": "2026-03-01T11:50:04.570Z",
+      "id": "9rdwwV91nqjen8H0",
+      "name": "AI Agent"
+    }
+  ]
+}
